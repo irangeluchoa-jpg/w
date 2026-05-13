@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jataxi Ultimate | 100% Funcional</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #FFD700;
+            --bg: #050505;
+            --glass: rgba(255, 255, 255, 0.05);
+            --border: rgba(255, 255, 255, 0.1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Outfit', sans-serif; }
+        body { background: var(--bg); color: #fff; overflow-x: hidden; }
+        .container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+
+        /* Header e Hero */
+        nav { padding: 15px 0; display: flex; justify-content: space-between; border-bottom: 1px solid var(--border); }
+        .logo span { color: var(--primary); font-weight: 900; }
+        .hero { padding: 30px 0 10px; text-align: center; }
+        .hero h1 { font-size: 3.5rem; font-weight: 900; line-height: 1; margin: 10px 0; }
+        .hero span { color: var(--primary); }
+
+        /* Grade de Botões */
+        .classic-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 12px; margin: 20px 0;
+        }
+        .btn-classic {
+            background: var(--glass); border: 1px solid var(--border);
+            color: #fff; padding: 18px; border-radius: 12px;
+            cursor: pointer; font-weight: 600; text-align: center; transition: 0.3s;
+        }
+        .btn-classic:hover { background: rgba(255, 215, 0, 0.1); border-color: var(--primary); transform: scale(1.02); }
+
+        /* Seção Central (Vídeo e Caneta) */
+        .mid-section { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 30px; }
+        .panel { background: var(--glass); border: 1px solid var(--border); padding: 20px; border-radius: 20px; text-align: center; }
+        
+        /* Central de Atendimento (Contatos) */
+        .contact-box { background: var(--glass); border: 1px solid var(--border); padding: 25px; border-radius: 20px; margin-bottom: 30px; }
+        .phone-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin: 15px 0; }
+        .phone-card { 
+            padding: 15px; border-radius: 10px; text-align: center; font-weight: bold; 
+            text-decoration: none; color: white; display: block; transition: 0.3s; cursor: pointer;
+        }
+        .claro { background: #e12121; } .vivo { background: #662d91; } 
+        .tim { background: #004a94; } .eua { background: #f7941d; color: #000; }
+        .phone-card:hover { filter: brightness(1.3); transform: translateY(-2px); }
+
+        /* Botões de Ação Inferiores */
+        .action-bar { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 15px; }
+        .btn-action { 
+            padding: 10px 20px; border-radius: 25px; border: none; font-weight: bold; 
+            cursor: pointer; text-decoration: none; font-size: 0.8rem; color: #fff;
+        }
+        .orkut { background: #ed008c; } .email { background: #fdb913; color: #000; }
+        .onde { background: #fff; color: #000; } .comentar { background: #39b54a; }
+
+        /* Modal */
+        .modal { 
+            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; 
+            background: rgba(0,0,0,0.9); z-index: 9999; justify-content: center; align-items: center; 
+        }
+        .modal-content { 
+            background: #111; padding: 30px; border-radius: 20px; border: 1px solid var(--primary); 
+            width: 90%; max-width: 450px; text-align: center; 
+        }
+        .modal-content input { 
+            width: 100%; padding: 12px; margin: 8px 0; background: #222; border: 1px solid #444; 
+            color: #fff; border-radius: 8px; 
+        }
+
+        .blog-footer { text-align: center; padding: 30px; border-top: 1px solid var(--border); font-size: 0.8rem; color: #666; }
+        .blog-footer a { color: var(--primary); text-decoration: none; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <nav>
+        <div class="logo">JA<span>TAXI</span></div>
+        <div id="relogio" style="font-size: 0.8rem;"></div>
+    </nav>
+
+    <section class="hero">
+        <p id="saudacao" style="color: var(--primary); font-weight: 900;"></p>
+        <h1>CONFORTO <br><span>SEM LIMITES</span></h1>
+        <p style="margin-top: 10px; font-size: 0.9rem;">
+            <a href="https://www.google.com/search?q=calculadora+expectativa+de+vida" target="_blank" style="color: var(--primary); text-decoration: none;">saiba quanto tempo já viveu clicando aqui</a>
+        </p>
+    </section>
+
+    <div class="classic-grid">
+        <div class="btn-classic" onclick="abrirModal('Levar para', 'Aeroporto de Guarulhos')">Levar para o Aeroporto de Guarulhos</div>
+        <div class="btn-classic" onclick="abrirModal('Buscar no', 'Aeroporto de Guarulhos')">Buscar no Aeroporto de Guarulhos</div>
+        <div class="btn-classic" onclick="abrirModal('Levar para', 'Aeroporto de Viracopos')">Levar para o Aeroporto de Viracopos</div>
+        <div class="btn-classic" onclick="abrirModal('Buscar no', 'Aeroporto de Viracopos')">Buscar no Aeroporto de Viracopos</div>
+        <div class="btn-classic" onclick="abrirModal('Levar para', 'Aeroporto de Congonhas')">Levar para o Aeroporto de Congonhas</div>
+        <div class="btn-classic" onclick="abrirModal('Buscar no', 'Aeroporto de Congonhas')">Buscar no Aeroporto de Congonhas</div>
+        <div class="btn-classic" onclick="abrirModal('Agendamento', 'Outros destinos')">Levar ou buscar em Outros destinos</div>
+        <div class="btn-classic" onclick="abrirModal('Enviar', 'Torpedo')" style="border-color: #39b54a; color: #39b54a;">Clique aqui para me enviar um torpedo</div>
+    </div>
+
+    <div class="mid-section">
+        <div class="panel">
+            <h4 style="margin-bottom: 10px;">Skype: Ligação Gratis</h4>
+            <iframe width="100%" height="200" src="https://www.youtube.com/embed/dQw4w9WgXcQ" frameborder="0" allowfullscreen style="border-radius: 10px;"></iframe>
+        </div>
+        <div class="panel">
+            <h4 style="margin-bottom: 10px;">Brinde Exclusivo</h4>
+            <img src="https://i.ibb.co/Vp8pXQy/caneta-jataxi.png" alt="Caneta Jataxi" style="width: 100%; max-width: 250px; filter: drop-shadow(0 0 10px var(--primary));">
+            <p style="font-size: 0.8rem; margin-top: 10px; color: var(--primary); font-weight: bold;">Caneta Jataxi inclusa em todas as viagens!</p>
+        </div>
+    </div>
+
+    <div class="contact-box">
+        <h3 style="text-align: center;">Central de Atendimento Jailson</h3>
+        <p style="text-align: center; font-size: 0.7rem; opacity: 0.6; margin-bottom: 15px;">Viber Call: Op Oi | FaceTime: Op Tim</p>
+        
+        <div class="phone-grid">
+            <div class="phone-card claro" onclick="zap('Claro')">Claro: 6303-3867</div>
+            <div class="phone-card vivo" onclick="zap('Vivo')">Vivo: 9617-5820</div>
+            <div class="phone-card tim" onclick="zap('Tim')">Tim: 7111-0000</div>
+            <div class="phone-card eua" onclick="zap('EUA')">EUA: +1 (315) 849-5008</div>
+        </div>
+
+        <div class="action-bar">
+            <a href="#" class="btn-action orkut">Orkut</a>
+            <a href="mailto:ja@jataxi.com" class="btn-action email">E-MAIL</a>
+            <a href="#" class="btn-action onde">Veja Onde Estou</a>
+            <a href="#" class="btn-action comentar">Postar Comentários</a>
+        </div>
+    </div>
+</div>
+
+<footer class="blog-footer">
+    <p>Blogs: <a href="#">Uol</a> | <a href="#">Blogspot</a> | <a href="#">Google</a> | <a href="#">Taxisp</a></p>
+    <p style="margin-top: 15px; opacity: 0.4;">© 2026 JATAXI - A LENDA CONTINUA</p>
+</footer>
+
+<div class="modal" id="modalAgendamento">
+    <div class="modal-content">
+        <h2 id="modalTitulo" style="color: var(--primary); margin-bottom: 15px;"></h2>
+        <input type="text" id="nome" placeholder="Seu Nome">
+        <input type="text" id="data" placeholder="Data e Hora">
+        <input type="text" id="origem" placeholder="De onde saímos?">
+        <input type="text" id="destino" placeholder="Para onde vamos?">
+        <button onclick="enviarWhatsApp()" style="background:var(--primary); color:#000; padding:15px; width:100%; border:none; border-radius:10px; font-weight:900; margin-top:20px; cursor:pointer;">ENVIAR WHATSAPP</button>
+        <button onclick="fecharModal()" style="background:none; border:none; color:#888; margin-top:15px; cursor:pointer;">Cancelar</button>
+    </div>
+</div>
+
+<script>
+    const JAILSON_ZAP = "551182720214";
+
+    function zap(op) {
+        const msg = encodeURIComponent(`Olá Jailson! Vi seu site e gostaria de falar com você pela linha ${op}.`);
+        window.open(`https://wa.me/${JAILSON_ZAP}?text=${msg}`, '_blank');
+    }
+
+    function abrirModal(acao, local) {
+        document.getElementById('modalTitulo').innerText = acao + " " + local;
+        document.getElementById('destino').value = (acao === "Levar para") ? local : "";
+        document.getElementById('origem').value = (acao === "Buscar no") ? local : "";
+        document.getElementById('modalAgendamento').style.display = 'flex';
+    }
+
+    function fecharModal() { document.getElementById('modalAgendamento').style.display = 'none'; }
+
+    function enviarWhatsApp() {
+        const msg = encodeURIComponent(`Olá Jailson! Nome: ${document.getElementById('nome').value}. Pedido: ${document.getElementById('modalTitulo').innerText}. Saída: ${document.getElementById('origem').value} -> Destino: ${document.getElementById('destino').value}`);
+        window.open(`https://wa.me/${JAILSON_ZAP}?text=${msg}`, '_blank');
+        fecharModal();
+    }
+
+    function relogio() {
+        const d = new Date();
+        const h = d.getHours();
+        document.getElementById('saudacao').innerText = `JAILSON TAXISTA DESEJA UMA ${h < 12 ? 'BOA MANHÃ' : h < 18 ? 'BOA TARDE' : 'BOA NOITE'}!`;
+        document.getElementById('relogio').innerText = `21/11/111 | ${h}:${d.getMinutes().toString().padStart(2, '0')}`;
+    }
+    setInterval(relogio, 1000); relogio();
+</script>
+</body>
+</html>
